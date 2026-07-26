@@ -1,0 +1,1387 @@
+{
+  "source": "https://mcp.rapidapi.com",
+  "apiHost": "trustpilot4.p.rapidapi.com",
+  "protocolVersion": "2024-11-05",
+  "downloadedAt": "2026-07-26T22:23:32.648Z",
+  "toolCount": 24,
+  "tools": [
+    {
+      "name": "Recently-reviewed_companies_Category",
+      "description": "Recently-reviewed companies (forces sort=latest_review).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/category/{categoryId}/recent",
+            "description": "Endpoint: GET /trustpilot/category/{categoryId}/recent",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "categoryId": {
+            "default": "electronics_technology",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "path"
+          }
+        },
+        "required": [
+          "categoryId"
+        ]
+      }
+    },
+    {
+      "name": "Newest_Companies_Category",
+      "description": "Newest companies (forces sort=latest).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/category/{categoryId}/newest",
+            "description": "Endpoint: GET /trustpilot/category/{categoryId}/newest",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "categoryId": {
+            "default": "electronics_technology",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "path"
+          }
+        },
+        "required": [
+          "categoryId"
+        ]
+      }
+    },
+    {
+      "name": "Company_Reviews_Advance_Filtering",
+      "description": "Get Feedback with additional filters\nExperimental Endpoint",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/feedbacks/filtered",
+            "description": "Endpoint: GET /trustpilot/feedbacks/filtered",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "aspects": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "date": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "domain": {
+            "default": "www.google.com",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "languages": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "page": {
+            "default": "1",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "replies": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "search": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "stars": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "topics": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "verified": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Category_Search",
+      "description": "Search Categories by Term",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/categories/search",
+            "description": "Endpoint: GET /trustpilot/categories/search",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "query": {
+            "default": "google",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Review_Count_Business",
+      "description": "Get the review count by business Id (you get it from the domain response)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/reviews/count",
+            "description": "Endpoint: GET /trustpilot/reviews/count",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "aspects": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "date": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "domain": {
+            "default": "www.google.com",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "languages": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "replies": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "search": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "stars": {
+            "default": "",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "topics": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "verified": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Filter_Companies_in_Category_extended",
+      "description": "Filter Companies in Category (extended)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/category/{categoryId}/companies",
+            "description": "Endpoint: GET /trustpilot/category/{categoryId}/companies",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "categoryId": {
+            "default": "cosmetics_makeup",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "path"
+          },
+          "claimed": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "country": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "location": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "page": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "sort": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "subcategories": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "trustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "variant": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "categoryId"
+        ]
+      }
+    },
+    {
+      "name": "Consumer_Reviews",
+      "description": "Only the reviews slice (paginated). Same parameters as 3.1.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/consumer/{consumerId}/reviews",
+            "description": "Endpoint: GET /trustpilot/consumer/{consumerId}/reviews",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "consumerId": {
+            "default": "5f3c466565d92188389c5d7f",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "path"
+          },
+          "page": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          }
+        },
+        "required": [
+          "consumerId"
+        ]
+      }
+    },
+    {
+      "name": "Company_Search",
+      "description": "Search Domains by Query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/businessunits/search",
+            "description": "Endpoint: GET /trustpilot/businessunits/search",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "country": {
+            "default": "US",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "locale": {
+            "description": "da-DK, de-AT, de-CH, de-DE, en-AU, en-CA, en-GB, en-IE, en-NZ, en-US, es-ES, fi-FI, fr-BE, nl-BE, fr-FR, it-IT, ja-JP, nb-NO, nl-NL, pl-PL, pt-BR, pt-PT, sv-SE",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          },
+          "min_rating": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "min_review_count": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "page": {
+            "default": "1",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "perPage": {
+            "default": "10",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "query": {
+            "default": "google",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "sortBy": {
+            "default": "trustscore desc",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Category_Details",
+      "description": "Category details + default company listing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/category/{categoryId}",
+            "description": "Endpoint: GET /trustpilot/category/{categoryId}",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "categoryId": {
+            "default": "electronics_technology",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "path"
+          },
+          "claimed": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "country": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "page": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "sort": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "trustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "categoryId"
+        ]
+      }
+    },
+    {
+      "name": "Health",
+      "description": "Check Current Trustpilot Endpoint Health",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/health",
+            "description": "Endpoint: GET /trustpilot/health",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "Top_Companies_Already_Listed",
+      "description": "Top Companies",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/insights/companies/top",
+            "description": "Endpoint: GET /trustpilot/insights/companies/top",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "Filter_Facets",
+      "description": "Same query parameters as `/companies` (all filters honored). Returns aggregated counts so a client UI can render facet bars matching the current result set. Useful for \"show me how many companies have email AND are in the UK\" type discovery flows.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/insights/companies/facets",
+            "description": "Endpoint: GET /trustpilot/insights/companies/facets",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "category": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "claimed": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "country": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "firstSeenSince": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          },
+          "hasAddress": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasEmail": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasPhone": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasSocial": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasWebsite": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "language": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxReviews": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxStars": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxTrustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minReviews": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minStars": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minTrustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "q": {
+            "default": "amazon",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "tag": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "updatedSince": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          },
+          "verified": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        }
+      }
+    },
+    {
+      "name": "Dataset_Stats",
+      "description": "Returns a snapshot of the entire persisted Trustpilot dataset. Use as a dashboard root or to verify dataset coverage before running a heavier browse query. Includes counts of how many records were updated in the last 24 hours and 7 days, average trust score and stars across all tracked companies, total reviews summed across the dataset, counts of verified/claimed companies, contact-info coverage (with email / phone / website), and the dataset's first-seen and last-updated timestamps.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/insights/stats",
+            "description": "Endpoint: GET /trustpilot/insights/stats",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "Semantic_Suggestions",
+      "description": "Returns the curated list of suggested search queries Trustpilot promotes on the homepage for a given country code (e.g. *\"Insurance agency in Los Angeles\"*, *\"Best e-commerce service\"*). The upstream endpoint currently ignores the optional `query` parameter and always returns the country-scoped curated list — the parameter is forwarded for forward-compatibility if Trustpilot ever enables semantic typeahead.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/businessunits/semantic-suggestions",
+            "description": "Endpoint: GET /trustpilot/businessunits/semantic-suggestions",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "countryCode": {
+            "default": "US",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "query": {
+            "default": "plumber london",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "raw": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "query",
+          "countryCode"
+        ]
+      }
+    },
+    {
+      "name": "All_Categories",
+      "description": "Returns the entire `pageProps` Trustpilot's `/categories` page hydrates from: ~24 top-level categories (e.g. `animals_pets`, `beauty_wellbeing`, `cosmetics_makeup`) each with a `subCategories` array of immediate child slugs. Designed for building category navigation, generating sitemap entries for vertical pages, and discovering valid `categoryId` slugs for the per-category company endpoints. Served from a MongoDB cache that refreshes itself on miss (TTL configurable via `TRUSTPILOT_CATEGORY_TTL_MS`, default 7 days). Pass `forceRefresh=true` to bypass the cache and re-fetch from Trustpilot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/categories/all",
+            "description": "Endpoint: GET /trustpilot/categories/all",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "name": "Google_Business_Reviews",
+      "description": "Google Business Reviews (Only top 5)",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/business/reviews",
+            "description": "Endpoint: GET /business/reviews",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "q": {
+            "default": "apify",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "q"
+        ]
+      }
+    },
+    {
+      "name": "Weak_Reply",
+      "description": "Weak Reply",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/data/leads/weak-reply",
+            "description": "Endpoint: GET /trustpilot/data/leads/weak-reply",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "maxReplyPercentage": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "Listing",
+      "description": "Generic filterable lead list. Accepts every filter param above plus",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/data/leads",
+            "description": "Endpoint: GET /trustpilot/data/leads",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "category": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "country": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasEmail": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "limit": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "minTrustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "Recently_Updated",
+      "description": "Most-recently-updated company snapshots. Use to monitor scraping activity or build a \"what's new\" feed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/insights/companies/recent",
+            "description": "Endpoint: GET /trustpilot/insights/companies/recent",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "limi": {
+            "default": "50",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "sinceMs": {
+            "default": "3600000",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "name": "Browse__Search_Companies",
+      "description": "Search the persisted Trustpilot dataset with rich filters: text search across display name, identifying domain, website URL, description, and contact email; faceted filters for category, country, language, tag, social platform; numeric range filters for trust score, review count, and stars; boolean filters for verified, claimed, and presence of contact channels (email/phone/website/social/address); time filters for recently updated or first-seen records. Configurable sort and pagination (1-100 per page). Use `fields=` to project only the columns you need.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/insights/companies",
+            "description": "Endpoint: GET /trustpilot/insights/companies",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "category": {
+            "default": "electronics_technology",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "claimed": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "country": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "fields": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "hasAddress": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "hasEmail": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "hasPhone": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "hasSocial": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "hasWebsite": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          },
+          "language": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxReviews": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxStars": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "maxTrustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minReviews": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minStars": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "minTrustScore": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "order": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "page": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "number"
+          },
+          "q": {
+            "default": "amazon",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "socialPlatform": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "tag": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "updatedSince": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          },
+          "verified": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "name": "Company_Profile",
+      "description": "Full company profile (business unit metadata, rating, contact, categories).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/company/details",
+            "description": "Endpoint: GET /trustpilot/company/details",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "domain": {
+            "default": "www.google.com",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "google": {
+            "description": "Include Google Business Information",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      }
+    },
+    {
+      "name": "Search_Suggestions",
+      "description": "Get Suggestions by Search Query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/suggestions",
+            "description": "Endpoint: GET /trustpilot/suggestions",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "locale": {
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          },
+          "query": {
+            "default": "goog",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "Company_Reviews",
+      "description": "Obtain feedbacks by \"domain\" and \"page\".\nThis also includes information about the business.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/",
+            "description": "Endpoint: GET /",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          },
+          "domain": {
+            "default": "www.google.com",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          },
+          "page": {
+            "default": "1",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "integer"
+          },
+          "subdomain": {
+            "description": "Country subdomain, it can be \\\\\\\"dk\\\\\\\", \\\\\\\"es\\\\\\\", etc.",
+            "externalDocs": {
+              "description": "",
+              "url": ""
+            },
+            "in": "query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "domain",
+          "page"
+        ]
+      }
+    },
+    {
+      "name": "Unclaimed",
+      "description": "Companies with `claimed=false` and (by default) `hasEmail=true`. Pitch\nTrustpilot management or competitor SaaS.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "_endpoint": {
+            "default": "/trustpilot/data/leads/unclaimed",
+            "description": "Endpoint: GET /trustpilot/data/leads/unclaimed",
+            "hidden": true,
+            "type": "string"
+          },
+          "_method": {
+            "default": "GET",
+            "description": "HTTP method",
+            "hidden": true,
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

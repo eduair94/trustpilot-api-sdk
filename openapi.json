@@ -1,0 +1,1891 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CheckLeaked Trustpilot API",
+    "version": "1.0.0",
+    "description": "Request contract generated from the RapidAPI MCP tool catalogue. The MCP currently publishes input schemas but no response schemas; SDK response types are curated from live responses and repository contracts."
+  },
+  "servers": [
+    {
+      "url": "https://trustpilot4.p.rapidapi.com"
+    }
+  ],
+  "security": [
+    {
+      "RapidApiKey": []
+    }
+  ],
+  "paths": {
+    "/trustpilot/category/{categoryId}/recent": {
+      "get": {
+        "operationId": "recentlyReviewedCompaniesCategory",
+        "summary": "Recently-reviewed companies Category",
+        "description": "Recently-reviewed companies (forces sort=latest_review).",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "electronics_technology"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/category/{categoryId}/newest": {
+      "get": {
+        "operationId": "newestCompaniesCategory",
+        "summary": "Newest Companies Category",
+        "description": "Newest companies (forces sort=latest).",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "electronics_technology"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/feedbacks/filtered": {
+      "get": {
+        "operationId": "companyReviewsAdvanceFiltering",
+        "summary": "Company Reviews Advance Filtering",
+        "description": "Get Feedback with additional filters\nExperimental Endpoint",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "aspects",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "www.google.com"
+            }
+          },
+          {
+            "name": "languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "replies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "topics",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/categories/search": {
+      "get": {
+        "operationId": "categorySearch",
+        "summary": "Category Search",
+        "description": "Search Categories by Term",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "google"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/reviews/count": {
+      "get": {
+        "operationId": "reviewCountBusiness",
+        "summary": "Review Count Business",
+        "description": "Get the review count by business Id (you get it from the domain response)",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "aspects",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "www.google.com"
+            }
+          },
+          {
+            "name": "languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "replies",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "stars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": ""
+            }
+          },
+          {
+            "name": "topics",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/category/{categoryId}/companies": {
+      "get": {
+        "operationId": "filterCompaniesInCategoryExtended",
+        "summary": "Filter Companies in Category extended",
+        "description": "Filter Companies in Category (extended)",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "cosmetics_makeup"
+            }
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subcategories",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/consumer/{consumerId}/reviews": {
+      "get": {
+        "operationId": "consumerReviews",
+        "summary": "Consumer Reviews",
+        "description": "Only the reviews slice (paginated). Same parameters as 3.1.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "consumerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "5f3c466565d92188389c5d7f"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/businessunits/search": {
+      "get": {
+        "operationId": "companySearch",
+        "summary": "Company Search",
+        "description": "Search Domains by Query",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "US"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "description": "da-DK, de-AT, de-CH, de-DE, en-AU, en-CA, en-GB, en-IE, en-NZ, en-US, es-ES, fi-FI, fr-BE, nl-BE, fr-FR, it-IT, ja-JP, nb-NO, nl-NL, pl-PL, pt-BR, pt-PT, sv-SE",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "min_rating",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "min_review_count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 1
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 10
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "google"
+            }
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "trustscore desc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/category/{categoryId}": {
+      "get": {
+        "operationId": "categoryDetails",
+        "summary": "Category Details",
+        "description": "Category details + default company listing.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "categoryId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "electronics_technology"
+            }
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "trustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health",
+        "description": "Check Current Trustpilot Endpoint Health",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/insights/companies/top": {
+      "get": {
+        "operationId": "topCompaniesAlreadyListed",
+        "summary": "Top Companies Already Listed",
+        "description": "Top Companies",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/insights/companies/facets": {
+      "get": {
+        "operationId": "filterFacets",
+        "summary": "Filter Facets",
+        "description": "Same query parameters as `/companies` (all filters honored). Returns aggregated counts so a client UI can render facet bars matching the current result set. Useful for \"show me how many companies have email AND are in the UK\" type discovery flows.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "firstSeenSince",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasAddress",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasEmail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasPhone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasSocial",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasWebsite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxReviews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxStars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxTrustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minStars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minTrustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "amazon"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/insights/stats": {
+      "get": {
+        "operationId": "datasetStats",
+        "summary": "Dataset Stats",
+        "description": "Returns a snapshot of the entire persisted Trustpilot dataset. Use as a dashboard root or to verify dataset coverage before running a heavier browse query. Includes counts of how many records were updated in the last 24 hours and 7 days, average trust score and stars across all tracked companies, total reviews summed across the dataset, counts of verified/claimed companies, contact-info coverage (with email / phone / website), and the dataset's first-seen and last-updated timestamps.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/businessunits/semantic-suggestions": {
+      "get": {
+        "operationId": "semanticSuggestions",
+        "summary": "Semantic Suggestions",
+        "description": "Returns the curated list of suggested search queries Trustpilot promotes on the homepage for a given country code (e.g. *\"Insurance agency in Los Angeles\"*, *\"Best e-commerce service\"*). The upstream endpoint currently ignores the optional `query` parameter and always returns the country-scoped curated list — the parameter is forwarded for forward-compatibility if Trustpilot ever enables semantic typeahead.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "countryCode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "US"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "plumber london"
+            }
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/categories/all": {
+      "get": {
+        "operationId": "allCategories",
+        "summary": "All Categories",
+        "description": "Returns the entire `pageProps` Trustpilot's `/categories` page hydrates from: ~24 top-level categories (e.g. `animals_pets`, `beauty_wellbeing`, `cosmetics_makeup`) each with a `subCategories` array of immediate child slugs. Designed for building category navigation, generating sitemap entries for vertical pages, and discovering valid `categoryId` slugs for the per-category company endpoints. Served from a MongoDB cache that refreshes itself on miss (TTL configurable via `TRUSTPILOT_CATEGORY_TTL_MS`, default 7 days). Pass `forceRefresh=true` to bypass the cache and re-fetch from Trustpilot.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/business/reviews": {
+      "get": {
+        "operationId": "googleBusinessReviews",
+        "summary": "Google Business Reviews",
+        "description": "Google Business Reviews (Only top 5)",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "apify"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/data/leads/weak-reply": {
+      "get": {
+        "operationId": "weakReply",
+        "summary": "Weak Reply",
+        "description": "Weak Reply",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "maxReplyPercentage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/data/leads": {
+      "get": {
+        "operationId": "listing",
+        "summary": "Listing",
+        "description": "Generic filterable lead list. Accepts every filter param above plus",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasEmail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "minTrustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/insights/companies/recent": {
+      "get": {
+        "operationId": "recentlyUpdated",
+        "summary": "Recently Updated",
+        "description": "Most-recently-updated company snapshots. Use to monitor scraping activity or build a \"what's new\" feed.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "limi",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 50
+            }
+          },
+          {
+            "name": "sinceMs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "default": 3600000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/insights/companies": {
+      "get": {
+        "operationId": "browseSearchCompanies",
+        "summary": "Browse  Search Companies",
+        "description": "Search the persisted Trustpilot dataset with rich filters: text search across display name, identifying domain, website URL, description, and contact email; faceted filters for category, country, language, tag, social platform; numeric range filters for trust score, review count, and stars; boolean filters for verified, claimed, and presence of contact channels (email/phone/website/social/address); time filters for recently updated or first-seen records. Configurable sort and pagination (1-100 per page). Use `fields=` to project only the columns you need.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "electronics_technology"
+            }
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasAddress",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasEmail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasPhone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasSocial",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "hasWebsite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxReviews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxStars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "maxTrustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minStars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minTrustScore",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "amazon"
+            }
+          },
+          {
+            "name": "socialPlatform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/company/details": {
+      "get": {
+        "operationId": "companyProfile",
+        "summary": "Company Profile",
+        "description": "Full company profile (business unit metadata, rating, contact, categories).",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "www.google.com"
+            }
+          },
+          {
+            "name": "google",
+            "in": "query",
+            "required": false,
+            "description": "Include Google Business Information",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/suggestions": {
+      "get": {
+        "operationId": "searchSuggestions",
+        "summary": "Search Suggestions",
+        "description": "Get Suggestions by Search Query",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "goog"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "operationId": "companyReviews",
+        "summary": "Company Reviews",
+        "description": "Obtain feedbacks by \"domain\" and \"page\".\nThis also includes information about the business.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "default": "www.google.com"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "subdomain",
+            "in": "query",
+            "required": false,
+            "description": "Country subdomain, it can be \\\\\\\"dk\\\\\\\", \\\\\\\"es\\\\\\\", etc.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/trustpilot/data/leads/unclaimed": {
+      "get": {
+        "operationId": "unclaimed",
+        "summary": "Unclaimed",
+        "description": "Companies with `claimed=false` and (by default) `hasEmail=true`. Pitch\nTrustpilot management or competitor SaaS.",
+        "parameters": [
+          {
+            "name": "x-rapidapi-host",
+            "in": "header",
+            "required": true,
+            "description": "RapidAPI product host.",
+            "schema": {
+              "type": "string",
+              "default": "trustpilot4.p.rapidapi.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response. See the SDK TypeScript return type for the curated response contract.",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "default": {
+            "description": "Error response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "RapidApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-rapidapi-key"
+      }
+    }
+  }
+}

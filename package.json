@@ -1,0 +1,75 @@
+{
+  "name": "@checkleaked/trustpilot-api",
+  "version": "1.0.0",
+  "description": "Zero-dependency TypeScript SDK for the CheckLeaked Trustpilot API on RapidAPI. Typed coverage of every endpoint advertised by the RapidAPI MCP.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./openapi.json": "./openapi.json",
+    "./mcp-tools.json": "./mcp-tools.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "openapi.json",
+    "mcp-tools.json"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.mjs\" \"test/**/*.ts\" \"*.md\"",
+    "docs:mcp": "node scripts/download-mcp-docs.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "trustpilot",
+    "trustpilot-api",
+    "reviews",
+    "business-reviews",
+    "reputation",
+    "rapidapi",
+    "mcp",
+    "typescript",
+    "sdk",
+    "api-client"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eduair94/trustpilot-api-sdk.git"
+  },
+  "homepage": "https://github.com/eduair94/trustpilot-api-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/eduair94/trustpilot-api-sdk/issues"
+  },
+  "license": "MIT",
+  "author": "eduair94",
+  "publishConfig": {
+    "access": "public"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1",
+    "vite": "6.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "prettier": "^3.4.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.7"
+  }
+}
