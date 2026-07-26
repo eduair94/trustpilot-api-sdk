@@ -49,6 +49,33 @@ describe('resource namespaces', () => {
     expect(calls[0].url).not.toContain('limi=');
   });
 
+  it('sends the enriched analytics refresh parameter without breaking request options', async () => {
+    const { api, calls } = capturingClient();
+    await api.insights.stats({ refresh: true }, { timeoutMs: 5_000 });
+    await api.insights.stats({ timeoutMs: 5_000 });
+
+    expect(calls[0].url).toBe('https://trustpilot4.p.rapidapi.com/trustpilot/insights/stats?refresh=true');
+    expect(calls[1].url).toBe('https://trustpilot4.p.rapidapi.com/trustpilot/insights/stats');
+  });
+
+  it('serializes the extended lead-enrichment filters', async () => {
+    const { api, calls } = capturingClient();
+    await api.leads.list({
+      validEmailOnly: true,
+      categoryIn: ['software-company', 'web-designer'],
+      minLat: 40.4,
+      maxLat: 41,
+      minLng: -74.3,
+      maxLng: -73.6,
+    });
+
+    const url = new URL(calls[0].url);
+    expect(url.searchParams.get('validEmailOnly')).toBe('true');
+    expect(url.searchParams.getAll('categoryIn')).toEqual(['software-company', 'web-designer']);
+    expect(url.searchParams.get('minLat')).toBe('40.4');
+    expect(url.searchParams.get('maxLng')).toBe('-73.6');
+  });
+
   it('maps all 24 MCP operations to SDK methods', () => {
     const { api } = capturingClient();
     const methods = [

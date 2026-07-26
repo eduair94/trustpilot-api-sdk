@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "CheckLeaked Trustpilot API",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Request contract generated from the RapidAPI MCP tool catalogue. The MCP currently publishes input schemas but no response schemas; SDK response types are curated from live responses and repository contracts."
   },
   "servers": [
@@ -38,8 +38,120 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "electronics_technology"
-            }
+              "default": "electronics_technology",
+              "minLength": 1
+            },
+            "description": "Trustpilot category slug.",
+            "example": "internet"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "One-based result page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter ISO 3166-1 country code.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "example": "US"
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Category listing order. The recent and newest shortcuts force their corresponding upstream order.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "latest_review",
+                "latest",
+                "trustscore",
+                "reviews_count"
+              ]
+            },
+            "example": "trustscore"
+          },
+          {
+            "name": "trustScore",
+            "in": "query",
+            "required": false,
+            "description": "Trust score buckets to include. Send repeated parameters or a comma-separated value.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "subcategories",
+            "in": "query",
+            "required": false,
+            "description": "Subcategory slugs. Send repeated parameters or a comma-separated value.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "Location text used by the category listing.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "New York"
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "description": "Trustpilot category page variant.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "default"
           }
         ],
         "responses": {
@@ -62,7 +174,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/trustpilot/category/{categoryId}/newest": {
@@ -87,8 +202,120 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "electronics_technology"
-            }
+              "default": "electronics_technology",
+              "minLength": 1
+            },
+            "description": "Trustpilot category slug.",
+            "example": "internet"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "One-based result page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter ISO 3166-1 country code.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "example": "US"
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "description": "Category listing order. The recent and newest shortcuts force their corresponding upstream order.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recommended",
+                "latest_review",
+                "latest",
+                "trustscore",
+                "reviews_count"
+              ]
+            },
+            "example": "trustscore"
+          },
+          {
+            "name": "trustScore",
+            "in": "query",
+            "required": false,
+            "description": "Trust score buckets to include. Send repeated parameters or a comma-separated value.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "subcategories",
+            "in": "query",
+            "required": false,
+            "description": "Subcategory slugs. Send repeated parameters or a comma-separated value.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "Location text used by the category listing.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "New York"
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "description": "Trustpilot category page variant.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "default"
           }
         ],
         "responses": {
@@ -111,7 +338,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/trustpilot/feedbacks/filtered": {
@@ -135,8 +365,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Aspect filters. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "service",
+              "delivery"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "date",
@@ -144,7 +384,9 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Trustpilot review date filter.",
+            "example": "last30days"
           },
           {
             "name": "domain",
@@ -152,25 +394,41 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "www.google.com"
-            }
+              "default": "www.google.com",
+              "minLength": 1
+            },
+            "description": "Company domain without a URL path.",
+            "example": "www.google.com"
           },
           {
             "name": "languages",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Review language codes. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "en",
+              "es"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number",
-              "default": 1
-            }
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "replies",
@@ -178,7 +436,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter reviews by whether the company replied.",
+            "example": true
           },
           {
             "name": "search",
@@ -186,23 +446,46 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Full-text term used to filter review content.",
+            "example": "customer service"
           },
           {
             "name": "stars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "description": "Star ratings to include. Send repeated parameters or a comma-separated value.",
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "topics",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Review topic identifiers. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "customer-service"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "verified",
@@ -210,7 +493,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by Trustpilot verification status.",
+            "example": true
           }
         ],
         "responses": {
@@ -233,7 +518,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Search"
+        ]
       }
     },
     "/trustpilot/categories/search": {
@@ -258,8 +546,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "google"
-            }
+              "default": "google",
+              "minLength": 1
+            },
+            "description": "Search text.",
+            "example": "google"
           }
         ],
         "responses": {
@@ -282,7 +573,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/trustpilot/reviews/count": {
@@ -306,8 +600,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Aspect filters. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "service",
+              "delivery"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "date",
@@ -315,7 +619,9 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Trustpilot review date filter.",
+            "example": "last30days"
           },
           {
             "name": "domain",
@@ -323,16 +629,29 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "www.google.com"
-            }
+              "default": "www.google.com",
+              "minLength": 1
+            },
+            "description": "Company domain without a URL path.",
+            "example": "www.google.com"
           },
           {
             "name": "languages",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Review language codes. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "en",
+              "es"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "replies",
@@ -340,7 +659,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter reviews by whether the company replied.",
+            "example": true
           },
           {
             "name": "search",
@@ -348,24 +669,47 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Full-text term used to filter review content.",
+            "example": "customer service"
           },
           {
             "name": "stars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "default": ""
-            }
+              "type": "array",
+              "default": "",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "description": "Star ratings to include. Send repeated parameters or a comma-separated value.",
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "topics",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Review topic identifiers. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "customer-service"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "verified",
@@ -373,7 +717,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by Trustpilot verification status.",
+            "example": true
           }
         ],
         "responses": {
@@ -396,7 +742,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Reviews"
+        ]
       }
     },
     "/trustpilot/category/{categoryId}/companies": {
@@ -421,8 +770,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "cosmetics_makeup"
-            }
+              "default": "cosmetics_makeup",
+              "minLength": 1
+            },
+            "description": "Trustpilot category slug.",
+            "example": "internet"
           },
           {
             "name": "claimed",
@@ -430,15 +782,21 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "example": true
           },
           {
             "name": "country",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "location",
@@ -446,39 +804,76 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Location text used by the category listing.",
+            "example": "New York"
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "sort",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "recommended",
+                "latest_review",
+                "latest",
+                "trustscore",
+                "reviews_count"
+              ]
+            },
+            "description": "Category listing order. The recent and newest shortcuts force their corresponding upstream order.",
+            "example": "trustscore"
           },
           {
             "name": "subcategories",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Subcategory slugs. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "trustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "description": "Trust score buckets to include. Send repeated parameters or a comma-separated value.",
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "variant",
@@ -486,7 +881,9 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Trustpilot category page variant.",
+            "example": "default"
           }
         ],
         "responses": {
@@ -509,7 +906,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/trustpilot/consumer/{consumerId}/reviews": {
@@ -534,16 +934,23 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "5f3c466565d92188389c5d7f"
-            }
+              "default": "5f3c466565d92188389c5d7f",
+              "minLength": 1
+            },
+            "description": "Trustpilot consumer identifier.",
+            "example": "64f1234567890abcdef12345"
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           }
         ],
         "responses": {
@@ -566,7 +973,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Reviews"
+        ]
       }
     },
     "/trustpilot/businessunits/search": {
@@ -591,51 +1001,70 @@
             "required": false,
             "schema": {
               "type": "string",
-              "default": "US"
-            }
+              "default": "US",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "locale",
             "in": "query",
             "required": false,
-            "description": "da-DK, de-AT, de-CH, de-DE, en-AU, en-CA, en-GB, en-IE, en-NZ, en-US, es-ES, fi-FI, fr-BE, nl-BE, fr-FR, it-IT, ja-JP, nb-NO, nl-NL, pl-PL, pt-BR, pt-PT, sv-SE",
+            "description": "Trustpilot locale code.",
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "en-US"
           },
           {
             "name": "min_rating",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Minimum star rating included in company search.",
+            "example": 4
           },
           {
             "name": "min_review_count",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Minimum total review count included in company search.",
+            "example": 100
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number",
-              "default": 1
-            }
+              "type": "integer",
+              "default": 1,
+              "minimum": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "perPage",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number",
-              "default": 10
-            }
+              "type": "integer",
+              "default": 10,
+              "minimum": 1,
+              "maximum": 100
+            },
+            "description": "Number of results returned per page.",
+            "example": 10
           },
           {
             "name": "query",
@@ -643,8 +1072,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "google"
-            }
+              "default": "google",
+              "minLength": 1
+            },
+            "description": "Search text.",
+            "example": "google"
           },
           {
             "name": "sortBy",
@@ -653,7 +1085,9 @@
             "schema": {
               "type": "string",
               "default": "trustscore desc"
-            }
+            },
+            "description": "Field or expression used to order results.",
+            "example": "trustscore desc"
           }
         ],
         "responses": {
@@ -676,7 +1110,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Search"
+        ]
       }
     },
     "/trustpilot/category/{categoryId}": {
@@ -701,8 +1138,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "electronics_technology"
-            }
+              "default": "electronics_technology",
+              "minLength": 1
+            },
+            "description": "Trustpilot category slug.",
+            "example": "internet"
           },
           {
             "name": "claimed",
@@ -710,39 +1150,108 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "example": true
           },
           {
             "name": "country",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "sort",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "recommended",
+                "latest_review",
+                "latest",
+                "trustscore",
+                "reviews_count"
+              ]
+            },
+            "description": "Category listing order. The recent and newest shortcuts force their corresponding upstream order.",
+            "example": "trustscore"
           },
           {
             "name": "trustScore",
             "in": "query",
             "required": false,
             "schema": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 5
+              }
+            },
+            "description": "Trust score buckets to include. Send repeated parameters or a comma-separated value.",
+            "example": [
+              4,
+              5
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "subcategories",
+            "in": "query",
+            "required": false,
+            "description": "Subcategory slugs. Send repeated parameters or a comma-separated value.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "location",
+            "in": "query",
+            "required": false,
+            "description": "Location text used by the category listing.",
+            "schema": {
               "type": "string"
-            }
+            },
+            "example": "New York"
+          },
+          {
+            "name": "variant",
+            "in": "query",
+            "required": false,
+            "description": "Trustpilot category page variant.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "default"
           }
         ],
         "responses": {
@@ -765,7 +1274,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/trustpilot/health": {
@@ -805,7 +1317,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Health"
+        ]
       }
     },
     "/trustpilot/insights/companies/top": {
@@ -823,6 +1338,63 @@
               "type": "string",
               "default": "trustpilot4.p.rapidapi.com"
             }
+          },
+          {
+            "name": "categoryId",
+            "in": "query",
+            "required": false,
+            "description": "Trustpilot category slug.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "internet"
+          },
+          {
+            "name": "countryCode",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter ISO 3166-1 country code.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "example": "US"
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "description": "Minimum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 20
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of ranked companies returned.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass the short-lived server-side analytics cache and recompute the response.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -845,7 +1417,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Insights"
+        ]
       }
     },
     "/trustpilot/insights/companies/facets": {
@@ -870,71 +1445,92 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a category slug in the company category list.",
+            "example": "software-company"
           },
           {
             "name": "claimed",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "example": true
           },
           {
             "name": "country",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "firstSeenSince",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Only include companies first seen on or after this timestamp.",
+            "example": "2025-01-01T00:00:00Z"
           },
           {
             "name": "hasAddress",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Require a non-empty business address.",
+            "example": true
           },
           {
             "name": "hasEmail",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Require a non-empty contact email.",
+            "example": true
           },
           {
             "name": "hasPhone",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Require a non-empty contact phone number.",
+            "example": true
           },
           {
             "name": "hasSocial",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Require at least one social profile.",
+            "example": true
           },
           {
             "name": "hasWebsite",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "boolean"
+            },
+            "description": "Require a non-empty website URL.",
+            "example": true
           },
           {
             "name": "language",
@@ -942,55 +1538,79 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a language code recorded for the company.",
+            "example": "en"
           },
           {
             "name": "maxReviews",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Maximum total number of reviews.",
+            "example": 5000
           },
           {
             "name": "maxStars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Maximum star rating.",
+            "example": 5
           },
           {
             "name": "maxTrustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "description": "Maximum TrustScore.",
+            "example": 5
           },
           {
             "name": "minReviews",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Minimum total number of reviews.",
+            "example": 20
           },
           {
             "name": "minStars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Minimum star rating.",
+            "example": 3
           },
           {
             "name": "minTrustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "description": "Minimum TrustScore.",
+            "example": 3.5
           },
           {
             "name": "q",
@@ -999,7 +1619,9 @@
             "schema": {
               "type": "string",
               "default": "amazon"
-            }
+            },
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "example": "software"
           },
           {
             "name": "tag",
@@ -1007,23 +1629,61 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a company tag.",
+            "example": "saas"
           },
           {
             "name": "updatedSince",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Only include companies last seen on or after this timestamp.",
+            "example": "2026-01-01T00:00:00Z"
           },
           {
             "name": "verified",
             "in": "query",
             "required": false,
             "schema": {
+              "type": "boolean"
+            },
+            "description": "Filter by Trustpilot verification status.",
+            "example": true
+          },
+          {
+            "name": "primaryCategory",
+            "in": "query",
+            "required": false,
+            "description": "Match the company primary-category slug.",
+            "schema": {
               "type": "string"
-            }
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "socialPlatform",
+            "in": "query",
+            "required": false,
+            "description": "Require a social profile on this platform.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "linkedin"
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass the short-lived server-side analytics cache and recompute the response.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -1046,7 +1706,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Insights"
+        ]
       }
     },
     "/trustpilot/insights/stats": {
@@ -1064,6 +1727,17 @@
               "type": "string",
               "default": "trustpilot4.p.rapidapi.com"
             }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass the short-lived server-side analytics cache and recompute the response.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -1086,7 +1760,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Insights"
+        ]
       }
     },
     "/trustpilot/businessunits/semantic-suggestions": {
@@ -1111,8 +1788,12 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "US"
-            }
+              "default": "US",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "query",
@@ -1120,16 +1801,22 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "plumber london"
-            }
+              "default": "plumber london",
+              "minLength": 1
+            },
+            "description": "Search text.",
+            "example": "google"
           },
           {
             "name": "raw",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "boolean"
-            }
+              "type": "boolean",
+              "default": false
+            },
+            "description": "Return the upstream payload instead of the curated response view.",
+            "example": true
           }
         ],
         "responses": {
@@ -1152,7 +1839,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Search"
+        ]
       }
     },
     "/trustpilot/categories/all": {
@@ -1170,6 +1860,28 @@
               "type": "string",
               "default": "trustpilot4.p.rapidapi.com"
             }
+          },
+          {
+            "name": "forceRefresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass the stored category catalogue and refresh it from Trustpilot.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "required": false,
+            "description": "Return the upstream payload instead of the curated response view.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -1192,7 +1904,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Categories"
+        ]
       }
     },
     "/business/reviews": {
@@ -1218,7 +1933,9 @@
             "schema": {
               "type": "string",
               "default": "apify"
-            }
+            },
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "example": "software"
           }
         ],
         "responses": {
@@ -1241,7 +1958,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Google"
+        ]
       }
     },
     "/trustpilot/data/leads/weak-reply": {
@@ -1265,8 +1985,567 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100,
+              "default": 30
+            },
+            "description": "Match companies replying to no more than this percentage of negative reviews.",
+            "example": 30
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Match a category slug in the company category list.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "categoryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any category in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "primaryCategory",
+            "in": "query",
+            "required": false,
+            "description": "Match the company primary-category slug.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "excludeCategory",
+            "in": "query",
+            "required": false,
+            "description": "Exclude companies whose primary category is in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "adult-entertainment"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter ISO 3166-1 country code.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "example": "US"
+          },
+          {
+            "name": "countryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any two-letter country code in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "US",
+              "CA"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive exact city match.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "New York"
+          },
+          {
+            "name": "minTrustScore",
+            "in": "query",
+            "required": false,
+            "description": "Minimum TrustScore.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "example": 3.5
+          },
+          {
+            "name": "maxTrustScore",
+            "in": "query",
+            "required": false,
+            "description": "Maximum TrustScore.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "description": "Minimum total reviews. This endpoint defaults to 20.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "maxReviews",
+            "in": "query",
+            "required": false,
+            "description": "Maximum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 5000
+          },
+          {
+            "name": "minStars",
+            "in": "query",
+            "required": false,
+            "description": "Minimum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 3
+          },
+          {
+            "name": "maxStars",
+            "in": "query",
+            "required": false,
+            "description": "Maximum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews12mo",
+            "in": "query",
+            "required": false,
+            "description": "Minimum reviews received during the last 12 months.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 10
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Trustpilot verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isUsingPaidFeatures",
+            "in": "query",
+            "required": false,
+            "description": "Filter by use of paid Trustpilot features.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isAskingForReviews",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the company asks customers for reviews.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "verifiedByGoogle",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Google business verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasEmail",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty contact email.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasPhone",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty contact phone number.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty website URL.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require at least one social profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasAddress",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty business address.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validEmailOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require an email-shaped value and exclude contact-page URLs.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validPhoneOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require a phone value containing at least seven digits.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noEmail",
+            "in": "query",
+            "required": false,
+            "description": "Require the contact email to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require the website URL to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require the company to have no social profiles.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "minReplyPercentage",
+            "in": "query",
+            "required": false,
+            "description": "Minimum percentage of negative reviews answered by the company.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "example": 25
+          },
+          {
+            "name": "minAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Also match companies taking at least this many days to reply on average.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "default": 3
+            },
+            "example": 3
+          },
+          {
+            "name": "maxAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Maximum average number of days the company takes to reply.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "example": 14
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Match a language code recorded for the company.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Match a company tag.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "saas"
+          },
+          {
+            "name": "socialPlatform",
+            "in": "query",
+            "required": false,
+            "description": "Require a social profile on this platform.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "linkedin"
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2026-01-01T00:00:00Z"
+          },
+          {
+            "name": "firstSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies first seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "notSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or before this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-12-31T23:59:59Z"
+          },
+          {
+            "name": "createdSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies created on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "minLat",
+            "in": "query",
+            "required": false,
+            "description": "Minimum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 40.4
+          },
+          {
+            "name": "maxLat",
+            "in": "query",
+            "required": false,
+            "description": "Maximum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 41
+          },
+          {
+            "name": "minLng",
+            "in": "query",
+            "required": false,
+            "description": "Minimum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -74.3
+          },
+          {
+            "name": "maxLng",
+            "in": "query",
+            "required": false,
+            "description": "Maximum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -73.6
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "One-based result page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "description": "Company field used to order the lead list.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "trustScore",
+                "numberOfReviews",
+                "numberOfReviewsInLast12Months",
+                "stars",
+                "lastSeenAt",
+                "firstSeenAt",
+                "activity.replyPercentage",
+                "activity.averageDaysToReply"
+              ]
+            },
+            "example": "trustScore"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort direction.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "example": "desc"
           }
         ],
         "responses": {
@@ -1289,7 +2568,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Lead generation"
+        ]
       }
     },
     "/trustpilot/data/leads": {
@@ -1314,15 +2596,21 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a category slug in the company category list.",
+            "example": "software-company"
           },
           {
             "name": "country",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "hasEmail",
@@ -1330,23 +2618,541 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require a non-empty contact email.",
+            "example": true
           },
           {
             "name": "limit",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "description": "Maximum number of records returned per page.",
+            "example": 20
           },
           {
             "name": "minTrustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "description": "Minimum TrustScore.",
+            "example": 3.5
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software"
+          },
+          {
+            "name": "categoryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any category in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "primaryCategory",
+            "in": "query",
+            "required": false,
+            "description": "Match the company primary-category slug.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "excludeCategory",
+            "in": "query",
+            "required": false,
+            "description": "Exclude companies whose primary category is in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "adult-entertainment"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "countryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any two-letter country code in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "US",
+              "CA"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive exact city match.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "New York"
+          },
+          {
+            "name": "maxTrustScore",
+            "in": "query",
+            "required": false,
+            "description": "Maximum TrustScore.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "description": "Minimum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 20
+          },
+          {
+            "name": "maxReviews",
+            "in": "query",
+            "required": false,
+            "description": "Maximum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 5000
+          },
+          {
+            "name": "minStars",
+            "in": "query",
+            "required": false,
+            "description": "Minimum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 3
+          },
+          {
+            "name": "maxStars",
+            "in": "query",
+            "required": false,
+            "description": "Maximum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews12mo",
+            "in": "query",
+            "required": false,
+            "description": "Minimum reviews received during the last 12 months.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 10
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Trustpilot verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isUsingPaidFeatures",
+            "in": "query",
+            "required": false,
+            "description": "Filter by use of paid Trustpilot features.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isAskingForReviews",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the company asks customers for reviews.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "verifiedByGoogle",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Google business verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasPhone",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty contact phone number.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty website URL.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require at least one social profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasAddress",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty business address.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validEmailOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require an email-shaped value and exclude contact-page URLs.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validPhoneOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require a phone value containing at least seven digits.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noEmail",
+            "in": "query",
+            "required": false,
+            "description": "Require the contact email to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require the website URL to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require the company to have no social profiles.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "minReplyPercentage",
+            "in": "query",
+            "required": false,
+            "description": "Minimum percentage of negative reviews answered by the company.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "example": 25
+          },
+          {
+            "name": "maxReplyPercentage",
+            "in": "query",
+            "required": false,
+            "description": "Maximum percentage of negative reviews answered by the company.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "example": 30
+          },
+          {
+            "name": "minAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Minimum average number of days the company takes to reply.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "example": 3
+          },
+          {
+            "name": "maxAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Maximum average number of days the company takes to reply.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "example": 14
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Match a language code recorded for the company.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Match a company tag.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "saas"
+          },
+          {
+            "name": "socialPlatform",
+            "in": "query",
+            "required": false,
+            "description": "Require a social profile on this platform.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "linkedin"
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2026-01-01T00:00:00Z"
+          },
+          {
+            "name": "firstSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies first seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "notSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or before this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-12-31T23:59:59Z"
+          },
+          {
+            "name": "createdSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies created on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "minLat",
+            "in": "query",
+            "required": false,
+            "description": "Minimum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 40.4
+          },
+          {
+            "name": "maxLat",
+            "in": "query",
+            "required": false,
+            "description": "Maximum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 41
+          },
+          {
+            "name": "minLng",
+            "in": "query",
+            "required": false,
+            "description": "Minimum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -74.3
+          },
+          {
+            "name": "maxLng",
+            "in": "query",
+            "required": false,
+            "description": "Maximum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -73.6
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "One-based result page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "description": "Company field used to order the lead list.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "trustScore",
+                "numberOfReviews",
+                "numberOfReviewsInLast12Months",
+                "stars",
+                "lastSeenAt",
+                "firstSeenAt",
+                "activity.replyPercentage",
+                "activity.averageDaysToReply"
+              ]
+            },
+            "example": "trustScore"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort direction.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "example": "desc"
           }
         ],
         "responses": {
@@ -1369,7 +3175,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Lead generation"
+        ]
       }
     },
     "/trustpilot/insights/companies/recent": {
@@ -1389,22 +3198,29 @@
             }
           },
           {
-            "name": "limi",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "number",
-              "default": 50
-            }
-          },
-          {
             "name": "sinceMs",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number",
-              "default": 3600000
-            }
+              "type": "integer",
+              "default": 3600000,
+              "minimum": 1
+            },
+            "description": "Only include companies updated during this many milliseconds before now.",
+            "example": 86400000
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of recently updated companies returned.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "example": 50
           }
         ],
         "responses": {
@@ -1427,7 +3243,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Insights"
+        ]
       }
     },
     "/trustpilot/insights/companies": {
@@ -1453,7 +3272,9 @@
             "schema": {
               "type": "string",
               "default": "electronics_technology"
-            }
+            },
+            "description": "Match a category slug in the company category list.",
+            "example": "software-company"
           },
           {
             "name": "claimed",
@@ -1461,23 +3282,40 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by whether the business has claimed its Trustpilot profile.",
+            "example": true
           },
           {
             "name": "country",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "description": "Two-letter ISO 3166-1 country code.",
+            "example": "US"
           },
           {
             "name": "fields",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Response fields to include. Send repeated parameters or a comma-separated value.",
+            "example": [
+              "businessUnitId",
+              "displayName",
+              "trustScore"
+            ],
+            "style": "form",
+            "explode": true
           },
           {
             "name": "hasAddress",
@@ -1485,7 +3323,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require a non-empty business address.",
+            "example": true
           },
           {
             "name": "hasEmail",
@@ -1493,7 +3333,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require a non-empty contact email.",
+            "example": true
           },
           {
             "name": "hasPhone",
@@ -1501,7 +3343,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require a non-empty contact phone number.",
+            "example": true
           },
           {
             "name": "hasSocial",
@@ -1509,7 +3353,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require at least one social profile.",
+            "example": true
           },
           {
             "name": "hasWebsite",
@@ -1517,7 +3363,9 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Require a non-empty website URL.",
+            "example": true
           },
           {
             "name": "language",
@@ -1525,71 +3373,106 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a language code recorded for the company.",
+            "example": "en"
           },
           {
             "name": "maxReviews",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Maximum total number of reviews.",
+            "example": 5000
           },
           {
             "name": "maxStars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Maximum star rating.",
+            "example": 5
           },
           {
             "name": "maxTrustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "description": "Maximum TrustScore.",
+            "example": 5
           },
           {
             "name": "minReviews",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Minimum total number of reviews.",
+            "example": 20
           },
           {
             "name": "minStars",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "description": "Minimum star rating.",
+            "example": 3
           },
           {
             "name": "minTrustScore",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "description": "Minimum TrustScore.",
+            "example": 3.5
           },
           {
             "name": "order",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "description": "Sort direction.",
+            "example": "desc"
           },
           {
             "name": "page",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "number"
-            }
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "q",
@@ -1598,7 +3481,9 @@
             "schema": {
               "type": "string",
               "default": "amazon"
-            }
+            },
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "example": "software"
           },
           {
             "name": "socialPlatform",
@@ -1606,7 +3491,9 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Require a social profile on this platform.",
+            "example": "linkedin"
           },
           {
             "name": "tag",
@@ -1614,15 +3501,20 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Match a company tag.",
+            "example": "saas"
           },
           {
             "name": "updatedSince",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
-            }
+              "type": "string",
+              "format": "date-time"
+            },
+            "description": "Only include companies last seen on or after this timestamp.",
+            "example": "2026-01-01T00:00:00Z"
           },
           {
             "name": "verified",
@@ -1630,7 +3522,75 @@
             "required": false,
             "schema": {
               "type": "boolean"
-            }
+            },
+            "description": "Filter by Trustpilot verification status.",
+            "example": true
+          },
+          {
+            "name": "primaryCategory",
+            "in": "query",
+            "required": false,
+            "description": "Match the company primary-category slug.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "firstSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies first seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "description": "Company field used to order the result page.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "trustScore",
+                "numberOfReviews",
+                "numberOfReviewsInLast12Months",
+                "stars",
+                "lastSeenAt",
+                "firstSeenAt",
+                "seenCount",
+                "displayName"
+              ],
+              "default": "lastSeenAt"
+            },
+            "example": "lastSeenAt"
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "description": "Bypass the short-lived server-side analytics cache and recompute the response.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -1653,7 +3613,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Insights"
+        ]
       }
     },
     "/trustpilot/company/details": {
@@ -1678,17 +3641,22 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "www.google.com"
-            }
+              "default": "www.google.com",
+              "minLength": 1
+            },
+            "description": "Company domain without a URL path.",
+            "example": "www.google.com"
           },
           {
             "name": "google",
             "in": "query",
             "required": false,
-            "description": "Include Google Business Information",
+            "description": "Include best-effort Google Business enrichment in the company response.",
             "schema": {
-              "type": "boolean"
-            }
+              "type": "boolean",
+              "default": false
+            },
+            "example": true
           }
         ],
         "responses": {
@@ -1711,7 +3679,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Companies"
+        ]
       }
     },
     "/trustpilot/suggestions": {
@@ -1736,7 +3707,9 @@
             "required": false,
             "schema": {
               "type": "string"
-            }
+            },
+            "description": "Trustpilot locale code.",
+            "example": "en-US"
           },
           {
             "name": "query",
@@ -1744,8 +3717,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "goog"
-            }
+              "default": "goog",
+              "minLength": 1
+            },
+            "description": "Search text.",
+            "example": "google"
           }
         ],
         "responses": {
@@ -1768,7 +3744,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Search"
+        ]
       }
     },
     "/": {
@@ -1793,8 +3772,11 @@
             "required": true,
             "schema": {
               "type": "string",
-              "default": "www.google.com"
-            }
+              "default": "www.google.com",
+              "minLength": 1
+            },
+            "description": "Company domain without a URL path.",
+            "example": "www.google.com"
           },
           {
             "name": "page",
@@ -1802,17 +3784,21 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "default": 1
-            }
+              "default": 1,
+              "minimum": 1
+            },
+            "description": "One-based result page.",
+            "example": 1
           },
           {
             "name": "subdomain",
             "in": "query",
             "required": false,
-            "description": "Country subdomain, it can be \\\\\\\"dk\\\\\\\", \\\\\\\"es\\\\\\\", etc.",
+            "description": "Trustpilot country subdomain used for the upstream review page.",
             "schema": {
               "type": "string"
-            }
+            },
+            "example": "uk"
           }
         ],
         "responses": {
@@ -1835,7 +3821,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Reviews"
+        ]
       }
     },
     "/trustpilot/data/leads/unclaimed": {
@@ -1853,6 +3842,572 @@
               "type": "string",
               "default": "trustpilot4.p.rapidapi.com"
             }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "Free-text search across company name, domain, website, description, and contact fields.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Match a category slug in the company category list.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "categoryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any category in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "software-company",
+              "web-designer"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "primaryCategory",
+            "in": "query",
+            "required": false,
+            "description": "Match the company primary-category slug.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "software-company"
+          },
+          {
+            "name": "excludeCategory",
+            "in": "query",
+            "required": false,
+            "description": "Exclude companies whose primary category is in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "adult-entertainment"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "description": "Two-letter ISO 3166-1 country code.",
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2
+            },
+            "example": "US"
+          },
+          {
+            "name": "countryIn",
+            "in": "query",
+            "required": false,
+            "description": "Match any two-letter country code in this list.",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "example": [
+              "US",
+              "CA"
+            ],
+            "style": "form",
+            "explode": true
+          },
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "description": "Case-insensitive exact city match.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "New York"
+          },
+          {
+            "name": "minTrustScore",
+            "in": "query",
+            "required": false,
+            "description": "Minimum TrustScore.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "example": 3.5
+          },
+          {
+            "name": "maxTrustScore",
+            "in": "query",
+            "required": false,
+            "description": "Maximum TrustScore.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews",
+            "in": "query",
+            "required": false,
+            "description": "Minimum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 20
+          },
+          {
+            "name": "maxReviews",
+            "in": "query",
+            "required": false,
+            "description": "Maximum total number of reviews.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 5000
+          },
+          {
+            "name": "minStars",
+            "in": "query",
+            "required": false,
+            "description": "Minimum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 3
+          },
+          {
+            "name": "maxStars",
+            "in": "query",
+            "required": false,
+            "description": "Maximum star rating.",
+            "schema": {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            "example": 5
+          },
+          {
+            "name": "minReviews12mo",
+            "in": "query",
+            "required": false,
+            "description": "Minimum reviews received during the last 12 months.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "example": 10
+          },
+          {
+            "name": "verified",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Trustpilot verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "claimed",
+            "in": "query",
+            "required": false,
+            "description": "Override the endpoint preset. The endpoint defaults to unclaimed companies.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            },
+            "example": false
+          },
+          {
+            "name": "isUsingPaidFeatures",
+            "in": "query",
+            "required": false,
+            "description": "Filter by use of paid Trustpilot features.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "isAskingForReviews",
+            "in": "query",
+            "required": false,
+            "description": "Filter by whether the company asks customers for reviews.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "verifiedByGoogle",
+            "in": "query",
+            "required": false,
+            "description": "Filter by Google business verification status.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasEmail",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty contact email. Enabled by default on this endpoint.",
+            "schema": {
+              "type": "boolean",
+              "default": true
+            },
+            "example": true
+          },
+          {
+            "name": "hasPhone",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty contact phone number.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty website URL.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require at least one social profile.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "hasAddress",
+            "in": "query",
+            "required": false,
+            "description": "Require a non-empty business address.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validEmailOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require an email-shaped value and exclude contact-page URLs.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "validPhoneOnly",
+            "in": "query",
+            "required": false,
+            "description": "Require a phone value containing at least seven digits.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noEmail",
+            "in": "query",
+            "required": false,
+            "description": "Require the contact email to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noWebsite",
+            "in": "query",
+            "required": false,
+            "description": "Require the website URL to be empty or missing.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "noSocial",
+            "in": "query",
+            "required": false,
+            "description": "Require the company to have no social profiles.",
+            "schema": {
+              "type": "boolean"
+            },
+            "example": true
+          },
+          {
+            "name": "minReplyPercentage",
+            "in": "query",
+            "required": false,
+            "description": "Minimum percentage of negative reviews answered by the company.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "example": 25
+          },
+          {
+            "name": "maxReplyPercentage",
+            "in": "query",
+            "required": false,
+            "description": "Maximum percentage of negative reviews answered by the company.",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "example": 30
+          },
+          {
+            "name": "minAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Minimum average number of days the company takes to reply.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "example": 3
+          },
+          {
+            "name": "maxAvgDaysToReply",
+            "in": "query",
+            "required": false,
+            "description": "Maximum average number of days the company takes to reply.",
+            "schema": {
+              "type": "number",
+              "minimum": 0
+            },
+            "example": 14
+          },
+          {
+            "name": "language",
+            "in": "query",
+            "required": false,
+            "description": "Match a language code recorded for the company.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "en"
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "description": "Match a company tag.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "saas"
+          },
+          {
+            "name": "socialPlatform",
+            "in": "query",
+            "required": false,
+            "description": "Require a social profile on this platform.",
+            "schema": {
+              "type": "string"
+            },
+            "example": "linkedin"
+          },
+          {
+            "name": "updatedSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2026-01-01T00:00:00Z"
+          },
+          {
+            "name": "firstSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies first seen on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "notSeenSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies last seen on or before this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-12-31T23:59:59Z"
+          },
+          {
+            "name": "createdSince",
+            "in": "query",
+            "required": false,
+            "description": "Only include companies created on or after this timestamp.",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "example": "2025-01-01T00:00:00Z"
+          },
+          {
+            "name": "minLat",
+            "in": "query",
+            "required": false,
+            "description": "Minimum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 40.4
+          },
+          {
+            "name": "maxLat",
+            "in": "query",
+            "required": false,
+            "description": "Maximum latitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "example": 41
+          },
+          {
+            "name": "minLng",
+            "in": "query",
+            "required": false,
+            "description": "Minimum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -74.3
+          },
+          {
+            "name": "maxLng",
+            "in": "query",
+            "required": false,
+            "description": "Maximum longitude for a geographic bounding box.",
+            "schema": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "example": -73.6
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "description": "One-based result page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "example": 1
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of records returned per page.",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            },
+            "example": 20
+          },
+          {
+            "name": "sortBy",
+            "in": "query",
+            "required": false,
+            "description": "Company field used to order the lead list.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "trustScore",
+                "numberOfReviews",
+                "numberOfReviewsInLast12Months",
+                "stars",
+                "lastSeenAt",
+                "firstSeenAt",
+                "activity.replyPercentage",
+                "activity.averageDaysToReply"
+              ]
+            },
+            "example": "trustScore"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "description": "Sort direction.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "default": "desc"
+            },
+            "example": "desc"
           }
         ],
         "responses": {
@@ -1875,7 +4430,10 @@
               }
             }
           }
-        }
+        },
+        "tags": [
+          "Lead generation"
+        ]
       }
     }
   },
@@ -1887,5 +4445,43 @@
         "name": "x-rapidapi-key"
       }
     }
-  }
+  },
+  "externalDocs": {
+    "description": "Subscribe and obtain a RapidAPI key",
+    "url": "https://rapidapi.com/airaudoeduardo/api/trustpilot4"
+  },
+  "tags": [
+    {
+      "name": "Search",
+      "description": "Company, category, and query suggestion discovery."
+    },
+    {
+      "name": "Reviews",
+      "description": "Company and consumer review retrieval."
+    },
+    {
+      "name": "Categories",
+      "description": "Category catalogue and category-company listings."
+    },
+    {
+      "name": "Companies",
+      "description": "Company profile lookup and enrichment."
+    },
+    {
+      "name": "Insights",
+      "description": "Persisted company dataset analytics and discovery."
+    },
+    {
+      "name": "Lead generation",
+      "description": "Filterable business prospecting endpoints."
+    },
+    {
+      "name": "Health",
+      "description": "Service health and diagnostics."
+    },
+    {
+      "name": "Google",
+      "description": "Google-backed business review search."
+    }
+  ]
 }

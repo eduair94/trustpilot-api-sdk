@@ -1,6 +1,6 @@
 {
   "name": "@checkleaked/trustpilot-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript SDK for the CheckLeaked Trustpilot API on RapidAPI. Typed coverage of every endpoint advertised by the RapidAPI MCP.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -19,6 +19,8 @@
   "files": [
     "dist",
     "README.md",
+    "RAPIDAPI_DOCUMENTATION.md",
+    "RAPIDAPI_PARAMETER_ENRICHMENT.md",
     "LICENSE",
     "openapi.json",
     "mcp-tools.json"
@@ -34,6 +36,7 @@
     "test:watch": "vitest",
     "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.mjs\" \"test/**/*.ts\" \"*.md\"",
     "docs:mcp": "node scripts/download-mcp-docs.mjs",
+    "docs:enrich": "node scripts/enrich-openapi.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
@@ -52,7 +55,7 @@
     "type": "git",
     "url": "git+https://github.com/eduair94/trustpilot-api-sdk.git"
   },
-  "homepage": "https://github.com/eduair94/trustpilot-api-sdk#readme",
+  "homepage": "https://rapidapi.com/airaudoeduardo/api/trustpilot4",
   "bugs": {
     "url": "https://github.com/eduair94/trustpilot-api-sdk/issues"
   },

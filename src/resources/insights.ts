@@ -3,6 +3,7 @@ import type {
   CompanyBrowseParams,
   CompanyBrowseResponse,
   CompanyFacetsResponse,
+  DatasetStatsParams,
   DatasetStatsResponse,
   RecentlyUpdatedParams,
   RecentlyUpdatedResponse,
@@ -28,8 +29,18 @@ export class InsightsResource extends Resource {
   }
 
   /** Dataset-wide coverage and freshness snapshot. */
-  stats(options?: RequestOverrides): Promise<DatasetStatsResponse> {
-    return this.client.get<DatasetStatsResponse>('/trustpilot/insights/stats', undefined, options);
+  stats(options?: RequestOverrides): Promise<DatasetStatsResponse>;
+  stats(params: DatasetStatsParams, options?: RequestOverrides): Promise<DatasetStatsResponse>;
+  stats(
+    paramsOrOptions: DatasetStatsParams | RequestOverrides = {},
+    options?: RequestOverrides,
+  ): Promise<DatasetStatsResponse> {
+    const hasRefresh = 'refresh' in paramsOrOptions;
+    return this.client.get<DatasetStatsResponse>(
+      '/trustpilot/insights/stats',
+      hasRefresh ? { refresh: (paramsOrOptions as DatasetStatsParams).refresh } : undefined,
+      hasRefresh ? options : (paramsOrOptions as RequestOverrides),
+    );
   }
 
   /** Highest-ranked persisted companies. */
@@ -103,5 +114,6 @@ function browseQuery(params: CompanyBrowseParams) {
     sortBy: params.sortBy,
     order: params.order,
     fields: params.fields,
+    refresh: params.refresh,
   };
 }

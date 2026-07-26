@@ -10,6 +10,21 @@ Zero-dependency, fully typed TypeScript/JavaScript SDK for the CheckLeaked
 - Preserves each endpoint's real response shape instead of inventing one shared envelope.
 - Includes downloadable MCP and OpenAPI request contracts.
 
+## Get API access
+
+1. Open the [Trustpilot API on RapidAPI](https://rapidapi.com/airaudoeduardo/api/trustpilot4).
+2. Select **Subscribe to Test** and choose a plan.
+3. Copy your application key from any generated RapidAPI code example.
+4. Pass it to this SDK as `apiKey`, or set `TRUSTPILOT_API_KEY` or
+   `RAPIDAPI_KEY`.
+
+Never commit the key or expose it in client-side code. See the
+[complete RapidAPI documentation](./RAPIDAPI_DOCUMENTATION.md) for
+authentication, examples, all 24 routes, filters, response conventions, and
+errors. The
+[query-parameter enrichment sheet](./RAPIDAPI_PARAMETER_ENRICHMENT.md) lists
+the parameters missing from RapidAPI's current MCP catalogue.
+
 ## Install
 
 ```bash
@@ -69,7 +84,7 @@ const electronics = await trustpilot.categories.companies({
 });
 
 // Persisted dataset analytics
-const stats = await trustpilot.insights.stats();
+const stats = await trustpilot.insights.stats({ refresh: true });
 const companies = await trustpilot.insights.companies({
   q: 'amazon',
   country: 'US',
@@ -110,7 +125,7 @@ Every method accepts optional trailing request controls:
 | `consumers`  | `reviews(params)`             | `GET /trustpilot/consumer/{consumerId}/reviews`      |
 | `insights`   | `companies(params?)`          | `GET /trustpilot/insights/companies`                 |
 | `insights`   | `facets(params?)`             | `GET /trustpilot/insights/companies/facets`          |
-| `insights`   | `stats()`                     | `GET /trustpilot/insights/stats`                     |
+| `insights`   | `stats(params?)`              | `GET /trustpilot/insights/stats`                     |
 | `insights`   | `topCompanies(params?)`       | `GET /trustpilot/insights/companies/top`             |
 | `insights`   | `recentlyUpdated(params?)`    | `GET /trustpilot/insights/companies/recent`          |
 | `leads`      | `list(params?)`               | `GET /trustpilot/data/leads`                         |
@@ -199,7 +214,10 @@ returns `404` for common `/openapi.json`, `/swagger.json`, and `/docs` paths.
 This package includes:
 
 - `mcp-tools.json`: the downloaded MCP tool catalogue.
-- `openapi.json`: an OpenAPI 3.1 request contract generated from that catalogue.
+- `openapi.json`: an enriched OpenAPI 3.1 request contract generated from that
+  catalogue and the server route contracts.
+- `RAPIDAPI_PARAMETER_ENRICHMENT.md`: a focused list of query parameters
+  missing from the current MCP catalogue.
 - Curated TypeScript response types based on live API responses and the server source contracts.
 
 Refresh the docs without storing a key in the repository:
@@ -214,6 +232,13 @@ PowerShell:
 $env:TRUSTPILOT_API_KEY = 'your_key'
 npm run docs:mcp
 Remove-Item Env:TRUSTPILOT_API_KEY
+```
+
+Reapply the checked-in route-contract enrichment without making a network
+request:
+
+```bash
+npm run docs:enrich
 ```
 
 The JSON documents are exported as

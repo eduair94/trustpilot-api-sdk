@@ -1,6 +1,7 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { enrichOpenApi, renderParameterEnrichmentMarkdown } from './openapi-enrichment.mjs';
 
 const apiKey = process.env.TRUSTPILOT_API_KEY || process.env.TRUSTPILOT_RAPIDAPI_KEY || process.env.RAPIDAPI_KEY;
 
@@ -11,6 +12,7 @@ if (!apiKey) {
 const apiHost = process.env.TRUSTPILOT_RAPIDAPI_HOST || 'trustpilot4.p.rapidapi.com';
 const mcpUrl = process.env.RAPIDAPI_MCP_URL || 'https://mcp.rapidapi.com';
 const packageDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const packageMetadata = JSON.parse(await readFile(resolve(packageDir, 'package.json'), 'utf8'));
 
 const headers = {
   'content-type': 'application/json',
@@ -66,11 +68,11 @@ const snapshot = {
   tools,
 };
 
-const openapi = {
+const openapi = enrichOpenApi({
   openapi: '3.1.0',
   info: {
     title: 'CheckLeaked Trustpilot API',
-    version: '1.0.0',
+    version: packageMetadata.version,
     description:
       'Request contract generated from the RapidAPI MCP tool catalogue. The MCP currently publishes input schemas but no response schemas; SDK response types are curated from live responses and repository contracts.',
   },
@@ -86,16 +88,22 @@ const openapi = {
       },
     },
   },
-};
+});
 
 await Promise.all([
   writeJson(resolve(packageDir, 'mcp-tools.json'), snapshot),
   writeJson(resolve(packageDir, 'openapi.json'), openapi),
+  writeFile(
+    resolve(packageDir, 'RAPIDAPI_PARAMETER_ENRICHMENT.md'),
+    `${renderParameterEnrichmentMarkdown(openapi, snapshot).trim()}\n`,
+    'utf8',
+  ),
 ]);
 
 console.log(`Downloaded ${tools.length} RapidAPI MCP operations.`);
 console.log(`Wrote ${resolve(packageDir, 'mcp-tools.json')}`);
 console.log(`Wrote ${resolve(packageDir, 'openapi.json')}`);
+console.log(`Wrote ${resolve(packageDir, 'RAPIDAPI_PARAMETER_ENRICHMENT.md')}`);
 
 function buildPaths(toolList) {
   const paths = {};

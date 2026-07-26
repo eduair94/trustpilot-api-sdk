@@ -596,6 +596,8 @@ export interface CompanyFilterParams {
   hasWebsite?: boolean;
   hasSocial?: boolean;
   hasAddress?: boolean;
+  validEmailOnly?: boolean;
+  validPhoneOnly?: boolean;
   noEmail?: boolean;
   noWebsite?: boolean;
   noSocial?: boolean;
@@ -610,6 +612,10 @@ export interface CompanyFilterParams {
   firstSeenSince?: string;
   notSeenSince?: string;
   createdSince?: string;
+  minLat?: number | string;
+  maxLat?: number | string;
+  minLng?: number | string;
+  maxLng?: number | string;
 }
 
 export interface CompanyBrowseParams extends CompanyFilterParams {
@@ -618,6 +624,7 @@ export interface CompanyBrowseParams extends CompanyFilterParams {
   sortBy?: string;
   order?: 'asc' | 'desc';
   fields?: string | ReadonlyArray<string>;
+  refresh?: boolean;
 }
 
 export interface TrustpilotCompanySnapshot {
@@ -697,6 +704,11 @@ export interface DatasetStatsResponse {
   aggregatesPending?: boolean;
   summaryBuiltAt?: string;
   generatedAt: string;
+}
+
+export interface DatasetStatsParams {
+  /** Bypass the short-lived analytics cache and recompute the response. */
+  refresh?: boolean;
 }
 
 export interface TopCompaniesParams {
