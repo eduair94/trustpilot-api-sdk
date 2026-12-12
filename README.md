@@ -257,26 +257,10 @@ npm pack --dry-run
 
 ## Publishing
 
-The first public release requires an npm account with permission to publish
-under the `@checkleaked` scope:
-
-```bash
-npm login
-npm whoami
-npm run prepublishOnly
-npm publish --access public
-```
-
-After the first release, GitHub releases can publish automatically through
-`.github/workflows/publish.yml`. Add an npm automation token to the repository:
-
-```bash
-gh secret set NPM_TOKEN --repo eduair94/trustpilot-api-sdk
-```
-
-Then create a GitHub release whose tag matches the package version, such as
-`v1.0.1`. The workflow verifies that the tag and `package.json` version match,
-runs the complete prepublish checks, and publishes with npm provenance.
+Releases publish from CI: bump `version` in `package.json` and push to `main`;
+`.github/workflows/publish.yml` publishes every version that is not on npm yet
+(npm trusted publishing, no token) and tags the commit. The package's
+`prepublishOnly` runs the typecheck, the tests and the build first.
 
 ## License
 
